@@ -1,14 +1,6 @@
 name: Build ipq806x NSS images
 
 on:
-  push:
-    branches:
-      - 'ipq806x-nss-*'
-    tags:
-      - 'v*'
-    paths-ignore:
-      - 'README.md'
-      - 'README.openwrt.md'
   workflow_dispatch:
 
 concurrency:
@@ -46,12 +38,12 @@ jobs:
       # getver.sh counts commits since the OpenWrt "reboot", so the full
       # history is needed for a correct rXXXXX revision
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Cache downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: dl
           key: dl-${{ matrix.device }}-${{ hashFiles('feeds.conf.default', matrix.seed) }}
@@ -103,7 +95,7 @@ jobs:
       contents: write
     steps:
       - name: Download images
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: out
           merge-multiple: true
